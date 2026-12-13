@@ -50,7 +50,8 @@ function jam(){document.getElementById("tq").textContent=fmt(wkt[n]);const tot=w
 document.getElementById("tt").textContent=fmt(tot);document.getElementById("avg").textContent=d?fmt(Math.round(tot/d)):"-"}
 setInterval(()=>{if(!selesai&&!document.hidden)wkt[n]++;jam()},1000);
 document.getElementById("fin").onclick=()=>{const k=Q.length-jaw.filter(x=>x!==null).length;
-if(!confirm(k?`Masih ${k} soal belum dijawab. Selesai sekarang?`:"Selesai dan lihat jawaban?"))return;
+if(k){const i=jaw.indexOf(null);alert(`Masih ${k} soal belum dijawab. Semua 100 soal wajib dijawab dulu.`);n=i;tampil();jam();return}
+if(!confirm("Selesai dan lihat jawaban?"))return;
 selesai=true;document.getElementById("fin").style.display="none";n=0;tampil();jam()};
 tampil();jam();
 </script></body></html>
