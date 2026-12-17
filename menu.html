@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan SKD CPNS</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#f6f7f9;color:#1d2330}
+h1{font-size:1.3rem}h2{font-size:1.05rem;margin:20px 0 8px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:14px 16px;margin:8px 0;box-shadow:0 1px 2px #0001;text-decoration:none;color:inherit}
+a.item:hover{background:#eef3ff}.off{color:#8a91a0}.tag{font-size:.75rem;background:#eee;padding:2px 8px;border-radius:6px}</style></head><body>
+<div id="gate" style="position:fixed;inset:0;background:#f6f7f9;display:flex;align-items:center;justify-content:center;z-index:9">
+<form id="gf" style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 1px 4px #0002;text-align:center">
+<p style="margin:0 0 12px;font-weight:600">Masukkan PIN</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" style="font-size:1.2rem;padding:8px;width:160px;text-align:center" autofocus>
+<p id="perr" style="color:#c62828;min-height:1em;margin:8px 0"></p>
+<button style="font-size:1rem;padding:10px 20px;border:0;border-radius:8px;background:#1d4ed8;color:#fff">Masuk</button></form></div>
+<script>
+const PH="4f9f10b304cfe9b2b11fcb1387f694e18f08ea358c7e9f567434d3ad6cbd7fc4",gate=document.getElementById("gate");
+if(sessionStorage.ok===PH)gate.remove();
+document.getElementById("gf").onsubmit=async e=>{e.preventDefault();
+const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("pin").value));
+const x=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
+if(x===PH){sessionStorage.ok=PH;gate.remove()}else document.getElementById("perr").textContent="PIN salah"};
+</script>
+<h1>Latihan SKD CPNS</h1>
+<h2>TIU</h2>
+<a class="item" href="#tiu-hitung-cepat" onclick="setTimeout(()=>location.reload())"><span>Hitung Cepat</span><span>100 soal ›</span></a>
+<div class="item off"><span>Kecukupan Data</span><span class="tag">segera</span></div>
+</body></html>
