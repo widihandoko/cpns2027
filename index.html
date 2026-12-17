@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latihan SKD CPNS</title></head>
 <body><script>
-const p={"tiu-hitung-cepat":1,"tiu-kecukupan-data":1}[location.hash.slice(1)]?location.hash.slice(1):"menu";
+const p={"tiu-hitung-cepat":1,"tiu-kecukupan-data":1,"tiu-silogisme":1}[location.hash.slice(1)]?location.hash.slice(1):"menu";
 fetch(p+".html",{cache:"no-store"}).then(r=>r.text()).then(h=>{document.open();document.write(h);document.close()});
 </script></body></html>
